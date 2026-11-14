@@ -95,5 +95,5 @@ text = "     START     "
 [node name="CreaturePicker" parent="." unique_id=364917334 instance=ExtResource("3_mrmsb")]
 visible = false
 
-[node name="SkillPicker" parent="." instance=ExtResource("4_skills")]
+[node name="SkillPicker" parent="." unique_id=1608566920 instance=ExtResource("4_skills")]
 visible = false

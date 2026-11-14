@@ -29,6 +29,7 @@ func open_picker(form_ids: Array[String]) -> void:
 
 	# Remove previously displayed cards.
 	for child in creature_grid.get_children():
+		creature_grid.remove_child(child)
 		child.queue_free()
 
 	cards.clear()
