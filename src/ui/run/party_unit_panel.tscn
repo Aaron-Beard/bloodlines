@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/run/party_unit_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18, 0.2, 0.26, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="PartyUnitPanel" type="PanelContainer"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_panel")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HpLabel" type="Label" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpButton" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Up"
+
+[node name="DownButton" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Down"
+
+[node name="SelectButton" type="Button" parent="Lines/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Select"
+
+[node name="OffenseRow" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OffenseSlider" type="HSlider" parent="Lines/OffenseRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+
+[node name="SplitLabel" type="Label" parent="Lines/OffenseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SkillsRow" type="HFlowContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="FreeHeading" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Free skills (always equipped)"
+
+[node name="FreeSkillsRow" type="HFlowContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="AugmentsLabel" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="FruitsLabel" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[connection signal="pressed" from="Lines/Header/UpButton" to="." method="_on_up_pressed"]
+[connection signal="pressed" from="Lines/Header/DownButton" to="." method="_on_down_pressed"]
+[connection signal="pressed" from="Lines/Header/SelectButton" to="." method="_on_select_pressed"]
+[connection signal="value_changed" from="Lines/OffenseRow/OffenseSlider" to="." method="_on_offense_changed"]

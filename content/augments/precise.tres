@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Augment" format=3]
+
+[ext_resource type="Script" path="res://src/data/augment.gd" id="1_aug"]
+
+[resource]
+script = ExtResource("1_aug")
+id = &"precise"
+display_name = "Precise"
+rarity = 1
+hit_chance_bonus = 0.15
+needs_attack = true

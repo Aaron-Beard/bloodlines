@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PlayerForm" format=3]
+
+[ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
+[ext_resource type="Texture2D" uid="uid://dynaebyreutcy" path="res://assets/creatures/golem_hatchling.png" id="image"]
+[ext_resource type="Resource" path="res://content/skills/prism_shard.tres" id="sigattack"]
+[ext_resource type="Resource" path="res://content/skills/prism_ward.tres" id="sigskill"]
+[ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="p0_reckless_slam"]
+[ext_resource type="Resource" path="res://content/skills/mend.tres" id="p1_mend"]
+[ext_resource type="Resource" path="res://content/skills/shove.tres" id="p2_shove"]
+[ext_resource type="Resource" path="res://content/skills/insulate.tres" id="p3_insulate"]
+[ext_resource type="Resource" path="res://content/skills/guard_up.tres" id="p4_guard_up"]
+[ext_resource type="Resource" path="res://content/skills/crystallize.tres" id="p5_crystallize"]
+[ext_resource type="Resource" path="res://content/skills/rock_toss.tres" id="p6_rock_toss"]
+[ext_resource type="Resource" path="res://content/skills/purify.tres" id="p7_purify"]
+
+[resource]
+script = ExtResource("1_form")
+id = &"golem_prism"
+display_name = "Prismite"
+archetype = "The sturdiest golem. Wards its allies more than it hits."
+image = ExtResource("image")
+family = &"golem"
+tier = 1
+pat_attribute_scaling = 1
+fer_attribute_scaling = 0
+int_attribute_scaling = 1
+base_offense_points = 24
+base_defense_points = 36
+signature_attack = ExtResource("sigattack")
+signature_skill = ExtResource("sigskill")
+skill_pool = Array[Resource]([ExtResource("p0_reckless_slam"), ExtResource("p1_mend"), ExtResource("p2_shove"), ExtResource("p3_insulate"), ExtResource("p4_guard_up"), ExtResource("p5_crystallize"), ExtResource("p6_rock_toss"), ExtResource("p7_purify")])

@@ -34,6 +34,7 @@ extends Resource
 ## which positions this skill reaches, 0 is the front
 ## any set of 1 to 4 positions, like just 0, 0 and 1, 2 and 3, or all four
 ## a skill can be used from any position, position only changes what it can reach
+## a SELF skill ignores this, it only ever reaches the user
 @export var valid_target_positions: Array[int] = [0]
 
 ## FIXED hits everyone in those positions, CHOSEN hits one unit picked from them

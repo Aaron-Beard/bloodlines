@@ -288,3 +288,87 @@ const AUGMENT_UPGRADE_BASE_CHANCE: = 0.05
 
 ## increased chance for augments to upgrade based on level
 const AUGMENT_UPGRADE_CHANCE_PER_LEVEL: = 0.03
+
+
+# run
+# a run is a fixed list of floors per act, see run_map.gd
+# every number here is a placeholder until playtesting
+
+## the level every party unit starts a run at
+const RUN_STARTING_LEVEL: = 1
+
+## the gold a run starts with
+const RUN_STARTING_GOLD: = 0
+
+## how many units a new run's party starts with
+const RUN_STARTING_PARTY_SIZE: = 1
+
+## a new baby joins the party after each of this many first won fights, while the party has room
+## with a party of 1 and 3 here, the party is full at 4 after the third fight
+const RECRUIT_AFTER_FIRST_FIGHTS: = 3
+
+## how many babies a recruit offer lets you pick from, the same baby can show up more than once
+const RECRUIT_CHOICES: = 3
+
+## levels the whole party gains for each fight won
+const LEVELS_PER_WON_FIGHT: = 1
+
+## enemies in a regular fight for each unit in the party
+## milestone fights are always the boss form alone
+const ENEMIES_PER_PARTY_UNIT: = 1
+
+## the most enemies a regular fight can have, whatever the party size
+## never above the positions on a team
+const MAX_ENEMIES_PER_FIGHT: = 2
+
+## how many levels above the party a miniboss and a boss fight at, placeholder, tuned with the enemy forms so a full party of 4 wins about 70%
+const MINIBOSS_LEVEL_BONUS: = 2
+const BOSS_LEVEL_BONUS: = 5
+
+## how many fights a combat floor lets you pick from
+## a miniboss or boss floor only ever has the one fight
+const COMBAT_OPTIONS_PER_FLOOR: = 3
+const MILESTONE_COMBAT_OPTIONS: = 1
+
+## how many of a fight's enemies its card shows before you pick it, the rest stay hidden
+const PREVIEW_ENEMIES_SHOWN: = 1
+
+## percentage of missing HP every unit heals when the party rests
+const REST_MISSING_HP_HEAL_PERCENT: = 0.50
+
+# rewards after a won fight
+# every number here is a placeholder until playtesting
+
+## how many augments a won fight offers, you put one on a skill or sell one for gold
+## a miniboss or boss offers this many from the boss augments instead of rolling rarities
+const AUGMENT_CHOICES: = 3
+
+## the gold an augment sells for instead of being put on, by rarity: common, uncommon, rare
+const AUGMENT_DECLINE_GOLD: Array[int] = [10, 20, 35]
+
+## the gold a boss augment sells for
+const BOSS_AUGMENT_DECLINE_GOLD: = 50
+
+## fruits every won fight gives, their stats rolled when the fight is offered and shown on its card
+const FRUITS_PER_COMBAT: = 2
+
+## whether a fight's card shows the fruits it gives and the rarities of the augments it offers
+const PREVIEW_SHOWS_FRUITS: = true
+const PREVIEW_SHOWS_AUGMENT_RARITIES: = true
+
+# merchant and events on non-combat floors
+# every number here is a placeholder until playtesting
+
+## what a merchant stocks each visit: this many fruits and this many augments, plus the heal
+const MERCHANT_FRUITS: = 2
+const MERCHANT_AUGMENTS: = 3
+
+## a fruit's price at the merchant
+const MERCHANT_FRUIT_PRICE: = 25
+
+## an augment's price at the merchant, by rarity: common, uncommon, rare
+const MERCHANT_AUGMENT_PRICE: Array[int] = [30, 50, 80]
+
+## the merchant's heal: its price, and the part of every unit's missing hp it heals
+const MERCHANT_HEAL_PRICE: = 20
+const MERCHANT_HEAL_MISSING_HP_PERCENT: = 0.25

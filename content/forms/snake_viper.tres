@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PlayerForm" format=3]
+
+[ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
+[ext_resource type="Texture2D" uid="uid://c61oisdjfjhbq" path="res://assets/creatures/snake_hatchling.png" id="image"]
+[ext_resource type="Resource" path="res://content/skills/viper_fang.tres" id="sigattack"]
+[ext_resource type="Resource" path="res://content/skills/toxic_mist.tres" id="sigskill"]
+[ext_resource type="Resource" path="res://content/skills/rend.tres" id="p0_rend"]
+[ext_resource type="Resource" path="res://content/skills/scorch.tres" id="p1_scorch"]
+[ext_resource type="Resource" path="res://content/skills/pinpoint.tres" id="p2_pinpoint"]
+[ext_resource type="Resource" path="res://content/skills/dispel.tres" id="p3_dispel"]
+[ext_resource type="Resource" path="res://content/skills/sweep.tres" id="p4_sweep"]
+[ext_resource type="Resource" path="res://content/skills/expose.tres" id="p5_expose"]
+[ext_resource type="Resource" path="res://content/skills/acid_spit.tres" id="p6_acid_spit"]
+[ext_resource type="Resource" path="res://content/skills/patient_shot.tres" id="p7_patient_shot"]
+
+[resource]
+script = ExtResource("1_form")
+id = &"snake_viper"
+display_name = "Viper"
+archetype = "Aggressor. Its mist weakens the whole enemy line."
+image = ExtResource("image")
+family = &"snake"
+tier = 1
+pat_attribute_scaling = 0
+fer_attribute_scaling = 1
+int_attribute_scaling = 1
+base_offense_points = 34
+base_defense_points = 26
+signature_attack = ExtResource("sigattack")
+signature_skill = ExtResource("sigskill")
+skill_pool = Array[Resource]([ExtResource("p0_rend"), ExtResource("p1_scorch"), ExtResource("p2_pinpoint"), ExtResource("p3_dispel"), ExtResource("p4_sweep"), ExtResource("p5_expose"), ExtResource("p6_acid_spit"), ExtResource("p7_patient_shot")])

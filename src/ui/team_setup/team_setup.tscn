@@ -92,6 +92,11 @@ size_flags_vertical = 10
 layout_mode = 2
 text = "     START     "
 
+[node name="StartRunButton" type="Button" parent="MainMargin/MainLayout/BottomBar"]
+layout_mode = 2
+tooltip_text = "Starts a run with the first unit on your team"
+text = "   START RUN   "
+
 [node name="CreaturePicker" parent="." unique_id=364917334 instance=ExtResource("3_mrmsb")]
 visible = false
 

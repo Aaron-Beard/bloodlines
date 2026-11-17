@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://src/data/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://src/data/event_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/data/event_outcome.gd" id="3_outcome"]
+
+[sub_resource type="Resource" id="Outcome_1"]
+script = ExtResource("3_outcome")
+text = "The lid gives way. Inside is an augment."
+augment_rarity = 1
+
+[sub_resource type="Resource" id="Outcome_2"]
+script = ExtResource("3_outcome")
+text = "The lock snaps back and bites. Everyone is bruised."
+lose_max_hp_percent = 0.1
+
+[sub_resource type="Resource" id="Choice_3"]
+script = ExtResource("2_choice")
+text = "Force it open"
+success_chance = 0.6
+success = SubResource("Outcome_1")
+failure = SubResource("Outcome_2")
+
+[sub_resource type="Resource" id="Outcome_4"]
+script = ExtResource("3_outcome")
+text = "You walk on."
+
+[sub_resource type="Resource" id="Choice_5"]
+script = ExtResource("2_choice")
+text = "Leave"
+success = SubResource("Outcome_4")
+
+[resource]
+script = ExtResource("1_event")
+id = &"sealed_chest"
+title = "A sealed chest"
+text = "An iron chest, locked tight. The hinges look old."
+choices = Array[ExtResource("2_choice")]([SubResource("Choice_3"), SubResource("Choice_5")])

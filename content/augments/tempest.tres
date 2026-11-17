@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Augment" format=3]
+
+[ext_resource type="Script" path="res://src/data/augment.gd" id="1_aug"]
+
+[resource]
+script = ExtResource("1_aug")
+id = &"tempest"
+display_name = "Tempest"
+rarity = 2
+boss_only = true
+power_mult = 1.15
+cooldown_mult = 0.7

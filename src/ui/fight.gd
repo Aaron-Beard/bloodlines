@@ -6,6 +6,7 @@ extends Control
 ## enemy turns always play by themselves
 ## with auto play off the fight stops on your unit's turn and its skill buttons show up in its box
 ## with auto play on your team picks for itself too
+## in a run the teams come from the run instead, and the fight ends with continue (or forfeit) instead of a new fight
 
 ## placeholder teams: the three hatchlings against the three placeholder enemies, same as team setup starts on
 ## only used when this scene is opened on its own, coming from team setup uses the picks from there
@@ -21,6 +22,10 @@ const ENEMY_SPENT_OFFENSE: Array[int] = [0, 0, 0]
 const DEMO_LEVEL := 5
 
 const SETUP_SCENE := "res://src/ui/team_setup/team_setup.tscn"
+const FLOOR_SCENE := "res://src/ui/run/floor_screen.tscn"
+const RUN_END_SCENE := "res://src/ui/run/run_end_screen.tscn"
+const REWARD_SCENE := "res://src/ui/run/reward_screen.tscn"
+const EVOLUTION_SCENE := "res://src/ui/run/evolution_screen.tscn"
 
 ## the small scenes filled in once per unit, per turn order spot and per skill
 const UNIT_CARD_SCENE := preload("res://src/ui/unit_card.tscn")
@@ -50,6 +55,8 @@ var seed_value: int
 var waiting_for_player := false
 ## the CHOSEN skill you clicked, while you pick who it hits, null otherwise
 var picking_target_for: Skill = null
+## in a run, your units in party order, kept here since the fight moves downed units to the back of its team
+var run_units: Array[CombatUnit] = []
 
 ## the unit columns sit in scroll boxes, since a team of four doesn't fit down the screen
 @onready var player_column: VBoxContainer = %PlayerColumn
@@ -61,13 +68,31 @@ var picking_target_for: Skill = null
 ## fills the rest of the middle and keeps scrolled to the bottom
 @onready var fight_log: RichTextLabel = %FightLog
 @onready var auto_button: Button = %AutoButton
+## new fight and team setup are only for quick fights, continue and forfeit only for a run
+@onready var new_fight_button: Button = %NewFightButton
+@onready var setup_button: Button = %SetupButton
+@onready var continue_button: Button = %ContinueButton
+@onready var forfeit_button: Button = %ForfeitButton
+@onready var forfeit_confirm: ConfirmationDialog = %ForfeitConfirm
 ## its wait time is the seconds between actions that play by themselves
 @onready var auto_timer: Timer = %AutoTimer
 
 
 ## starts the first fight, the screen itself is already laid out in the scene
+## shows the buttons for a quick fight or for a run's fight
 func _ready() -> void:
+	var in_run := _is_run_fight()
+	new_fight_button.visible = not in_run
+	setup_button.visible = not in_run
+	forfeit_button.visible = in_run
+	continue_button.hide()
 	_new_fight()
+
+
+## true if this fight is the one picked on the run's current floor
+func _is_run_fight() -> bool:
+	var run := RunState.current
+	return run != null and not run.is_over() and run.picked != null and run.picked.is_combat()
 
 
 ## back to team setup, which still has the picks
@@ -82,7 +107,13 @@ func _new_fight() -> void:
 	seed_value = randi()
 	var players: Array[CombatUnit]
 	var enemies: Array[CombatUnit]
-	if TeamSetup.player_forms.is_empty():
+	if _is_run_fight():
+		# a run's fight was rolled when the floor was offered, seed included
+		seed_value = RunState.current.picked.fight_seed
+		run_units = RunState.current.make_player_units()
+		players = run_units.duplicate()
+		enemies = RunState.current.picked.make_enemy_units()
+	elif TeamSetup.player_forms.is_empty():
 		players = _make_team(PLAYER_FORMS, PLAYER_SPENT_OFFENSE, [], Enums.Side.PLAYER)
 		enemies = _make_team(ENEMY_FORMS, ENEMY_SPENT_OFFENSE, [], Enums.Side.ENEMY)
 	else:
@@ -145,6 +176,9 @@ func _show_action(lines: Array[String]) -> void:
 	if fight.is_over():
 		auto_timer.stop()
 		fight_log.append_text("[b]%s[/b]\n" % _result_text())
+		if _is_run_fight():
+			forfeit_button.hide()
+			continue_button.show()
 	elif auto_timer.is_stopped():
 		auto_timer.start()
 	_refresh()
@@ -211,6 +245,43 @@ func _on_wait_pressed() -> void:
 ## true if this box can be clicked as the target for the skill you're picking for
 func _is_pickable(unit: CombatUnit) -> bool:
 	return picking_target_for != null and fight.in_reach(fight.current_actor, picking_target_for).has(unit)
+
+
+## hands the fight's result to the run, then on to the next floor, or the run end screen if that was the end
+func _on_continue_pressed() -> void:
+	_finish_run_fight(fight.winning_side() == Enums.Side.PLAYER)
+
+
+## asks first, since forfeiting ends the whole run
+func _on_forfeit_pressed() -> void:
+	forfeit_confirm.popup_centered()
+
+
+## forfeiting counts as losing the fight, which ends the run
+func _on_forfeit_confirmed() -> void:
+	_finish_run_fight(false)
+
+
+## stops the fight, tells the run how it went and swaps to whichever screen comes next
+func _finish_run_fight(won: bool) -> void:
+	auto_timer.stop()
+	var run := RunState.current
+	run.finish_fight(won, run_units)
+	if run.is_over():
+		get_tree().change_scene_to_file(RUN_END_SCENE)
+		return
+	# after a miniboss or boss the party evolves first, before the rewards
+	if run.evolution_pending:
+		get_tree().change_scene_to_file(EVOLUTION_SCENE)
+		return
+	# the reward screen takes the augment first and moves on itself
+	if not run.augment_offer.is_empty():
+		get_tree().change_scene_to_file(REWARD_SCENE)
+		return
+	# with a recruit to pick, the floor screen picks it first and moves on after
+	if run.recruit_offer.is_empty():
+		run.advance()
+	get_tree().change_scene_to_file(FLOOR_SCENE)
 
 
 ## only called once the fight is over, so one side has always won

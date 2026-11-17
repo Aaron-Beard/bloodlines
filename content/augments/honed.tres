@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Augment" format=3]
+
+[ext_resource type="Script" path="res://src/data/augment.gd" id="1_aug"]
+
+[resource]
+script = ExtResource("1_aug")
+id = &"honed"
+display_name = "Honed"
+rarity = 0
+power_mult = 1.1
+hit_chance_bonus = 0.04
+needs_attack = true

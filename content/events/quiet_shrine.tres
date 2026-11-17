@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://src/data/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://src/data/event_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/data/event_outcome.gd" id="3_outcome"]
+
+[sub_resource type="Resource" id="Outcome_1"]
+script = ExtResource("3_outcome")
+text = "A warm light settles over the party."
+heal_missing_percent = 0.4
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2_choice")
+text = "Pray"
+success = SubResource("Outcome_1")
+
+[sub_resource type="Resource" id="Outcome_3"]
+script = ExtResource("3_outcome")
+text = "You walk on."
+
+[sub_resource type="Resource" id="Choice_4"]
+script = ExtResource("2_choice")
+text = "Leave"
+success = SubResource("Outcome_3")
+
+[resource]
+script = ExtResource("1_event")
+id = &"quiet_shrine"
+title = "A quiet shrine"
+text = "A small stone shrine sits in the moss. The air is calm."
+choices = Array[ExtResource("2_choice")]([SubResource("Choice_2"), SubResource("Choice_4")])

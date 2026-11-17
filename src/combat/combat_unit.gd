@@ -34,6 +34,10 @@ var fruits: Dictionary[Enums.Stat, int] = {}
 ## a copy of the party's list, the signature attack is free and isn't in here
 var equipped_skills: Array[Skill] = []
 
+## a fight's own copy of a free skill, by the free skill's id, used in its place
+## like the signature attack with an augment on it, the form's own skill is never changed
+var free_skill_swaps: Dictionary[StringName, Skill] = {}
+
 ## hp is always a whole number, everything that changes it rounds once right when it's applied
 var hp: int
 
@@ -294,7 +298,9 @@ func apply_shield(mode: Enums.ShieldMode, value: int) -> void:
 ## every skill this unit has, whether or not anything is in reach
 ## the form's free skills at the front of the list (signature attack, then signature skill), then the equipped ones
 func skills() -> Array[Skill]:
-	var all: Array[Skill] = form.free_skills()
+	var all: Array[Skill] = []
+	for free in form.free_skills():
+		all.append(free_skill_swaps.get(free.id, free))
 	all.append_array(equipped_skills)
 	return all
 

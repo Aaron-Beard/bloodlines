@@ -49,6 +49,6 @@ static func compare(left: float, how: Comparison, right: float) -> bool:
 			return left > right
 
 
-## a comparison in words, like "at least"
+## a comparison in words, like "less than" or "at least", in the same order as Comparison
 static func comparison_text(how: Comparison) -> String:
-	return Comparison.keys()[how].to_lower().replace("_", " ")
+	return ["less than", "at most", "equal to", "at least", "more than"][how]

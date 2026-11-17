@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PlayerForm" format=3]
+
+[ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
+[ext_resource type="Texture2D" uid="uid://c2mj0igd8qrk4" path="res://assets/creatures/cat_hatchling.png" id="image"]
+[ext_resource type="Resource" path="res://content/skills/hex_claw.tres" id="sigattack"]
+[ext_resource type="Resource" path="res://content/skills/hex_mark.tres" id="sigskill"]
+[ext_resource type="Resource" path="res://content/skills/lunge.tres" id="p0_lunge"]
+[ext_resource type="Resource" path="res://content/skills/mark_prey.tres" id="p1_mark_prey"]
+[ext_resource type="Resource" path="res://content/skills/expose.tres" id="p2_expose"]
+[ext_resource type="Resource" path="res://content/skills/flurry.tres" id="p3_flurry"]
+[ext_resource type="Resource" path="res://content/skills/pounce.tres" id="p4_pounce"]
+[ext_resource type="Resource" path="res://content/skills/execute.tres" id="p5_execute"]
+[ext_resource type="Resource" path="res://content/skills/dispel.tres" id="p6_dispel"]
+[ext_resource type="Resource" path="res://content/skills/scorch.tres" id="p7_scorch"]
+
+[resource]
+script = ExtResource("1_form")
+id = &"cat_mystic"
+display_name = "Hexcat"
+archetype = "Curser. Marks a foe so the whole team hits it harder."
+image = ExtResource("image")
+family = &"cat"
+tier = 1
+pat_attribute_scaling = 0
+fer_attribute_scaling = 1
+int_attribute_scaling = 1
+base_offense_points = 30
+base_defense_points = 30
+signature_attack = ExtResource("sigattack")
+signature_skill = ExtResource("sigskill")
+skill_pool = Array[Resource]([ExtResource("p0_lunge"), ExtResource("p1_mark_prey"), ExtResource("p2_expose"), ExtResource("p3_flurry"), ExtResource("p4_pounce"), ExtResource("p5_execute"), ExtResource("p6_dispel"), ExtResource("p7_scorch")])

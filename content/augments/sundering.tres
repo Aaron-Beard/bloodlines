@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Augment" format=3]
+
+[ext_resource type="Script" path="res://src/data/augment.gd" id="1_aug"]
+[ext_resource type="Script" path="res://src/data/skill/skill_part.gd" id="2_part"]
+[ext_resource type="Script" path="res://src/data/skill/parts/add_stack.gd" id="3_add_stack"]
+
+[sub_resource type="Resource" id="Resource_p1"]
+script = ExtResource("3_add_stack")
+window = 2
+who = 0
+stack_type = 14
+count = "1"
+duration = "3"
+
+[resource]
+script = ExtResource("1_aug")
+id = &"sundering"
+display_name = "Sundering"
+rarity = 2
+boss_only = true
+power_mult = 1.2
+needs_attack = true
+parts = Array[ExtResource("2_part")]([SubResource("Resource_p1")])

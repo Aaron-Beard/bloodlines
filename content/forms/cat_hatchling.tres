@@ -24,3 +24,4 @@ base_offense_points = 19
 base_defense_points = 21
 signature_attack = ExtResource("2_scratch")
 skill_pool = Array[Resource]([ExtResource("3_flurry"), ExtResource("4_lunge"), ExtResource("5_pounce"), ExtResource("6_mark_prey"), ExtResource("7_expose"), ExtResource("8_execute")])
+evolves_into = Array[StringName]([&"cat_stalker", &"cat_mystic"])

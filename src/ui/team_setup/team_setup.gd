@@ -15,6 +15,7 @@ const DEFAULT_PLAYER_FORMS: Array[String] = ["golem_hatchling", "cat_hatchling",
 const DEFAULT_ENEMY_FORMS: Array[String] = ["goblin", "wolf", "slime"]
 
 const FIGHT_SCENE := "res://src/ui/fight.tscn"
+const FLOOR_SCENE := "res://src/ui/run/floor_screen.tscn"
 const TEAM_SLOT_SCENE = preload("res://src/ui/team_setup/components/team_slot.tscn")
 
 ## the picks handed to the fight screen, front position first, empty slots already left out
@@ -36,6 +37,7 @@ var selected_slot: Dictionary = {}
 @onready var player_slots_container = $MainMargin/MainLayout/TeamsContainer/PlayerPanel/PlayerLayout/PlayerSlots
 @onready var enemy_slots_container = $MainMargin/MainLayout/TeamsContainer/EnemyPanel/EnemyLayout/EnemySlots
 @onready var start_button = $MainMargin/MainLayout/BottomBar/StartFightButton
+@onready var start_run_button: Button = $MainMargin/MainLayout/BottomBar/StartRunButton
 @onready var creature_picker: CreaturePicker = $CreaturePicker
 @onready var skill_picker: SkillPicker = $SkillPicker
 
@@ -50,6 +52,7 @@ func _ready() -> void:
 			enemy_spent_offense, enemy_equipped)
 
 	start_button.pressed.connect(_on_start_pressed)
+	start_run_button.pressed.connect(_on_start_run_pressed)
 	creature_picker.creature_confirmed.connect(_on_creature_confirmed)
 	skill_picker.skills_confirmed.connect(_on_skills_confirmed)
 
@@ -211,6 +214,7 @@ func _update_start_button() -> void:
 	if start_button == null:
 		return
 	start_button.disabled = _picked_count(player_slots) == 0 or _picked_count(enemy_slots) == 0
+	start_run_button.disabled = _picked_count(player_slots) == 0
 
 
 ## how many slots on a team have a form picked
@@ -269,3 +273,16 @@ func _on_skills_confirmed(skills: Array[Skill]) -> void:
 		return
 	_set_equipped(selected_slot, skills)
 	selected_slot = {}
+
+
+## starts a run with the first unit on your team, with its split and skills, and opens the first floor
+## the enemy team isn't used, a run builds its own fights
+func _on_start_run_pressed() -> void:
+	var party: Array[RunUnit] = []
+	for entry in player_slots:
+		var form := _form_in(entry) as PlayerForm
+		if form != null and party.size() < Balance.RUN_STARTING_PARTY_SIZE:
+			party.append(RunUnit.new(form, _spent_offense(entry), entry["equipped"]))
+	RunState.current = RunState.new()
+	RunState.current.start(party, randi())
+	get_tree().change_scene_to_file(FLOOR_SCENE)

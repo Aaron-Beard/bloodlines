@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PlayerForm" format=3]
+
+[ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
+[ext_resource type="Texture2D" uid="uid://c2mj0igd8qrk4" path="res://assets/creatures/cat_hatchling.png" id="image"]
+[ext_resource type="Resource" path="res://content/skills/rending_claw.tres" id="sigattack"]
+[ext_resource type="Resource" path="res://content/skills/prowl.tres" id="sigskill"]
+[ext_resource type="Resource" path="res://content/skills/flurry.tres" id="p0_flurry"]
+[ext_resource type="Resource" path="res://content/skills/lunge.tres" id="p1_lunge"]
+[ext_resource type="Resource" path="res://content/skills/pounce.tres" id="p2_pounce"]
+[ext_resource type="Resource" path="res://content/skills/mark_prey.tres" id="p3_mark_prey"]
+[ext_resource type="Resource" path="res://content/skills/expose.tres" id="p4_expose"]
+[ext_resource type="Resource" path="res://content/skills/execute.tres" id="p5_execute"]
+[ext_resource type="Resource" path="res://content/skills/stab.tres" id="p6_stab"]
+[ext_resource type="Resource" path="res://content/skills/bite.tres" id="p7_bite"]
+
+[resource]
+script = ExtResource("1_form")
+id = &"cat_stalker"
+display_name = "Stalker"
+archetype = "Hunter. Powers up its own strikes, at the cost of taking more damage."
+image = ExtResource("image")
+family = &"cat"
+tier = 1
+pat_attribute_scaling = 1
+fer_attribute_scaling = 1
+int_attribute_scaling = 0
+base_offense_points = 32
+base_defense_points = 28
+signature_attack = ExtResource("sigattack")
+signature_skill = ExtResource("sigskill")
+skill_pool = Array[Resource]([ExtResource("p0_flurry"), ExtResource("p1_lunge"), ExtResource("p2_pounce"), ExtResource("p3_mark_prey"), ExtResource("p4_expose"), ExtResource("p5_execute"), ExtResource("p6_stab"), ExtResource("p7_bite")])

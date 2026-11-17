@@ -7,6 +7,9 @@ extends Form
 ## which evolution line this form belongs to, like golem
 @export var family: StringName = &""
 
+## a short description of what this form is for, shown on the evolution screen, left empty hides it
+@export_multiline var archetype: String = ""
+
 ## 0 is baby, 1 is intermediate, 2 is final
 ## this also indexes straight into SKILL_POOL_SIZE_BY_TIER, BONUS_POOL_BY_TIER and BASE_POINTS_TOTAL_BY_TIER
 @export_range(0, 2) var tier: int = 0
@@ -29,6 +32,14 @@ extends Form
 ## every form of a tier has exactly SKILL_POOL_SIZE_BY_TIER of them
 ## free skills are never in here, since being free and also taking a slot would be paying twice
 @export var skill_pool: Array[Skill] = []
+
+## the ids of the next tier's forms this one can evolve into, empty for a form at the end of its line
+@export var evolves_into: Array[StringName] = []
+
+
+## where the offense slider starts for a fresh unit of this form, half the bonus pool rounded down
+func default_offense() -> int:
+	return floori(bonus_pool() / 2.0)
 
 
 ## the tier's bonus pool, the same for every player form of that tier

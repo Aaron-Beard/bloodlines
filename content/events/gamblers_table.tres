@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://src/data/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://src/data/event_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/data/event_outcome.gd" id="3_outcome"]
+
+[sub_resource type="Resource" id="Outcome_1"]
+script = ExtResource("3_outcome")
+text = "The cards fall your way."
+gold = 45
+
+[sub_resource type="Resource" id="Outcome_2"]
+script = ExtResource("3_outcome")
+text = "The cards fall his way. Your coins are gone."
+
+[sub_resource type="Resource" id="Choice_3"]
+script = ExtResource("2_choice")
+text = "Place a bet"
+gold_cost = 20
+success_chance = 0.5
+success = SubResource("Outcome_1")
+failure = SubResource("Outcome_2")
+
+[sub_resource type="Resource" id="Outcome_4"]
+script = ExtResource("3_outcome")
+text = "You walk on."
+
+[sub_resource type="Resource" id="Choice_5"]
+script = ExtResource("2_choice")
+text = "Leave"
+success = SubResource("Outcome_4")
+
+[resource]
+script = ExtResource("1_event")
+id = &"gamblers_table"
+title = "A gambler's table"
+text = "A man shuffles a worn deck on a crate. He nods at a stack of coins."
+choices = Array[ExtResource("2_choice")]([SubResource("Choice_3"), SubResource("Choice_5")])

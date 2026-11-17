@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyPool" format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_pool.gd" id="1_pool"]
+[ext_resource type="Resource" path="res://content/forms/goblin.tres" id="2_goblin"]
+[ext_resource type="Resource" path="res://content/forms/wolf.tres" id="3_wolf"]
+[ext_resource type="Resource" path="res://content/forms/slime.tres" id="4_slime"]
+[ext_resource type="Resource" path="res://content/forms/bandit.tres" id="5_bandit"]
+[ext_resource type="Resource" path="res://content/forms/hexer.tres" id="6_hexer"]
+[ext_resource type="Resource" path="res://content/forms/ogre.tres" id="7_ogre"]
+
+[resource]
+script = ExtResource("1_pool")
+act = 1
+regulars = Array[Resource]([ExtResource("2_goblin"), ExtResource("3_wolf"), ExtResource("4_slime"), ExtResource("5_bandit")])
+minibosses = Array[Resource]([ExtResource("6_hexer")])
+bosses = Array[Resource]([ExtResource("7_ogre")])
