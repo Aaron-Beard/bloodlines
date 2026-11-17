@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Augment" format=3]
+
+[ext_resource type="Script" path="res://src/data/augment.gd" id="1_aug"]
+[ext_resource type="Script" path="res://src/data/skill/skill_part.gd" id="2_part"]
+[ext_resource type="Script" path="res://src/data/skill/parts/armor_ignore_percent.gd" id="3_armor_ignore_percent"]
+
+[sub_resource type="Resource" id="Resource_p1"]
+script = ExtResource("3_armor_ignore_percent")
+window = 1
+share = "0.5"
+
+[resource]
+script = ExtResource("1_aug")
+id = &"skewering"
+display_name = "Skewering"
+rarity = 2
+needs_attack = true
+parts = Array[ExtResource("2_part")]([SubResource("Resource_p1")])

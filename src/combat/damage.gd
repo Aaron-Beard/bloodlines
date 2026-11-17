@@ -18,7 +18,7 @@ extends RefCounted
 ## technically all the stuff after armor is multiplicative so changing their order wouldn't break anything
 ## the current order for those is just chosen based on logical expectations of what you'd think would be the way to go through it generally
 ##
-## a skill's own mults (PowerMult, HitChanceModifier, CritChanceModifier, CritDamageModifier) come in already worked out, in a Mults
+## a skill's own mults (PowerMult, HitChanceModifier, CritChanceModifier, CritDamageModifier, ArmorIgnorePercent) come in already worked out, in a Mults
 ## combat decides which of the skill's parts count, since only combat knows which window is open and what the snapshot says
 ## so this file never looks at a skill's parts itself, it just does the math with the numbers it's given
 
@@ -36,6 +36,11 @@ class Mults:
 	## added to the user's crit damage mult, so 1.5 with 0.2 here crits for 1.7, the same +0.2 on every unit
 	## only write the amount that gets added, 0.2 for +0.2, never 1.2
 	var crit_damage_bonus: float = 0.0
+	## multiplies the target's armor before pen comes off, so 0.65 means 35% of the armor is ignored
+	## two of them multiply together, so each one ignores its share of the armor still left
+	## only for ignoring armor, it should only ever go down from 1.0
+	## making a unit tankier is armor up stacks' job, not this
+	var armor_mult: float = 1.0
 
 	## a new Mults with the same numbers, so changing one target's mults never changes another's
 	func copy() -> Mults:
@@ -44,6 +49,7 @@ class Mults:
 		other.hit_chance_bonus = hit_chance_bonus
 		other.crit_chance_bonus = crit_chance_bonus
 		other.crit_damage_bonus = crit_damage_bonus
+		other.armor_mult = armor_mult
 		return other
 
 
@@ -145,7 +151,9 @@ static func land(attacker: CombatUnit, defender: CombatUnit, skill: Skill, hit_t
 		mults: Mults, rng: CombatRng) -> Result:
 	var result := Result.new()
 	var hit := attacker.hit_size(skill.base_power * mults.power_mult)
-	var damage := after_armor(hit, armor_left(defender.stat(Enums.Stat.ARMOR), attacker.stat(Enums.Stat.PEN)))
+	# the skill's armor ignore shrinks the armor first, then pen comes off what's left
+	var armor := defender.stat(Enums.Stat.ARMOR) * mults.armor_mult
+	var damage := after_armor(hit, armor_left(armor, attacker.stat(Enums.Stat.PEN)))
 
 	# everything after armor happens together from here
 	# armor doesn't use the rng at all, so rolling crit here instead of before armor gives the exact same fights
