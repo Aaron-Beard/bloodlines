@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PlayerForm" format=3]
 
 [ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
-[ext_resource type="Texture2D" uid="uid://dynaebyreutcy" path="res://assets/creatures/golem_hatchling.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/creatures/golem_boulder.png" id="image"]
 [ext_resource type="Resource" path="res://content/skills/boulder_slam.tres" id="sigattack"]
 [ext_resource type="Resource" path="res://content/skills/stone_skin.tres" id="sigskill"]
 [ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="p0_reckless_slam"]

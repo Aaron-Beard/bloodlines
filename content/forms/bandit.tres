@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyForm" format=3]
 
 [ext_resource type="Script" path="res://src/data/enemy_form.gd" id="1_form"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="image"]
+[ext_resource type="Texture2D" path="res://assets/creatures/bandit.png" id="image"]
 [ext_resource type="Resource" path="res://content/skills/stab.tres" id="2_stab"]
 [ext_resource type="Resource" path="res://content/skills/rend.tres" id="3_rend"]
 [ext_resource type="Resource" path="res://content/skills/patient_shot.tres" id="4_patient_shot"]

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyForm" format=3]
 
 [ext_resource type="Script" path="res://src/data/enemy_form.gd" id="1_form"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="image"]
+[ext_resource type="Texture2D" path="res://assets/creatures/ogre.png" id="image"]
 [ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="2_reckless_slam"]
 [ext_resource type="Resource" path="res://content/skills/sweep.tres" id="3_sweep"]
 [ext_resource type="Resource" path="res://content/skills/war_cry.tres" id="4_war_cry"]

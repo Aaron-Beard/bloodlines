@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PlayerForm" format=3]
 
 [ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
-[ext_resource type="Texture2D" uid="uid://c2mj0igd8qrk4" path="res://assets/creatures/cat_hatchling.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/creatures/cat_stalker.png" id="image"]
 [ext_resource type="Resource" path="res://content/skills/rending_claw.tres" id="sigattack"]
 [ext_resource type="Resource" path="res://content/skills/prowl.tres" id="sigskill"]
 [ext_resource type="Resource" path="res://content/skills/flurry.tres" id="p0_flurry"]
