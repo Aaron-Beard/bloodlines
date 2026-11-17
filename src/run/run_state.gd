@@ -146,12 +146,13 @@ func finish_fight(fight_won: bool, units: Array[CombatUnit]) -> FightResult:
 	return last_result
 
 
-## rolls RECRUIT_CHOICES babies to pick from, each its own roll
+## draws RECRUIT_CHOICES different babies to pick from, never the same baby twice
+## with no more babies than that, every baby is offered
 func _make_recruit_offer() -> void:
 	recruit_offer.clear()
-	var babies := ContentLibrary.babies()
-	for i in Balance.RECRUIT_CHOICES:
-		recruit_offer.append(babies[rng.randi_range(0, babies.size() - 1)])
+	var left := ContentLibrary.babies()
+	for i in mini(Balance.RECRUIT_CHOICES, left.size()):
+		recruit_offer.append(left.pop_at(rng.randi_range(0, left.size() - 1)))
 
 
 ## the picked baby joins at the back of the party, at the party's level and full hp

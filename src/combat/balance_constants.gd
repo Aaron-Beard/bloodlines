@@ -307,7 +307,7 @@ const RUN_STARTING_PARTY_SIZE: = 1
 ## with a party of 1 and 3 here, the party is full at 4 after the third fight
 const RECRUIT_AFTER_FIRST_FIGHTS: = 3
 
-## how many babies a recruit offer lets you pick from, the same baby can show up more than once
+## how many babies a recruit offer lets you pick from, never the same baby twice
 const RECRUIT_CHOICES: = 3
 
 ## levels the whole party gains for each fight won
