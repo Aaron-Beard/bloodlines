@@ -74,7 +74,7 @@ func _fill_fruits() -> void:
 	no_fruits_label.visible = fruits_row.get_child_count() == 0
 
 
-## one row per stored augment, with the selected unit's skills it fits on
+## one row per stored augment, with the selected unit's free and pool skills it fits on
 func _fill_storage() -> void:
 	var run := RunState.current
 	var unit := run.party[selected_index]
@@ -85,9 +85,11 @@ func _fill_storage() -> void:
 		row.get_node("%NameLabel").text = augment.display_name
 		row.get_node("%DescribeLabel").text = augment.describe()
 		var option: OptionButton = row.get_node("%SkillOption")
-		for skill in unit.usable_skills():
+		for skill in unit.augmentable_skills():
 			if augment.fits(skill):
 				option.add_item(skill.display_name)
+				option.set_item_tooltip(option.item_count - 1, "
+".join(SkillText.describe(skill)))
 				option.set_item_metadata(option.item_count - 1, skill.id)
 		var apply: Button = row.get_node("%ApplyButton")
 		apply.disabled = option.item_count == 0

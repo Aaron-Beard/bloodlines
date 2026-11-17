@@ -23,6 +23,8 @@ static func describe(skill: Skill) -> Array[String]:
 	if skill.kind == Enums.SkillKind.STATUS:
 		verb = "affects"
 	var how_many := "one" if skill.targeting == Enums.Targeting.CHOSEN else "every"
+	if skill.valid_target_positions.size() == 1:
+		how_many = "the"
 	var side: String = ["enemy", "ally", "other ally", ""][skill.reaches]
 	var slots := ", ".join(skill.valid_target_positions.map(func(slot): return str(slot)))
 	var position_word := "position" if skill.valid_target_positions.size() == 1 else "positions"

@@ -19,7 +19,7 @@ enum Step { AUGMENT, UNIT, SKILL }
 ## what the last fight did, hidden when there's nothing to show
 @onready var last_result_label: Label = %LastResultLabel
 @onready var step_title: Label = %StepTitle
-@onready var choices_row: HBoxContainer = %ChoicesRow
+@onready var choices_row: HFlowContainer = %ChoicesRow
 @onready var back_button: Button = %BackButton
 
 var _step: Step = Step.AUGMENT
@@ -101,14 +101,17 @@ func _fill_units() -> void:
 		choices_row.add_child(card)
 
 
-## one card per skill of the unit the augment fits, noting any augment it would replace
+## one card per skill in the unit's move pool and free skills that the augment fits, noting any augment it would replace
+## hovering a card shows the skill's data
 func _fill_skills() -> void:
 	step_title.text = "Pick a skill on %s" % _unit.form.display_name
-	for skill in _unit.usable_skills():
+	for skill in _unit.augmentable_skills():
 		if not _augment.fits(skill):
 			continue
 		var card: PanelContainer = CARD_SCENE.instantiate()
 		card.get_node("%TitleLabel").text = skill.display_name
+		card.tooltip_text = "
+".join(SkillText.describe(skill))
 		if _unit.augments.has(skill.id):
 			card.get_node("%DetailsLabel").text = "replaces %s" % _unit.augments[skill.id].display_name
 		var pick: Button = card.get_node("%PrimaryButton")

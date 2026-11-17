@@ -349,6 +349,9 @@ const AUGMENT_DECLINE_GOLD: Array[int] = [10, 20, 35]
 ## the gold a boss augment sells for
 const BOSS_AUGMENT_DECLINE_GOLD: = 50
 
+## the gold every won fight gives, on top of selling an augment
+const FIGHT_WIN_GOLD: = 10
+
 ## fruits every won fight gives, their stats rolled when the fight is offered and shown on its card
 const FRUITS_PER_COMBAT: = 2
 

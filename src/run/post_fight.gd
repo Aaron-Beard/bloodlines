@@ -6,6 +6,7 @@ extends RefCounted
 ## 3. after a miniboss or boss, the party is marked to evolve if any unit can, the evolution screen picks the forms
 ## 4. the augment offer, rolled from the rarities the fight showed, or boss augments after a milestone
 ## 5. the fight's fruits go to the run's held fruits
+## 6. the win's gold goes to the run
 
 
 ## runs every step on the run's party and says what changed
@@ -17,6 +18,7 @@ static func apply(run: RunState) -> FightResult:
 		var change := FightResult.UnitChange.new()
 		change.name = unit.form.display_name
 		change.hp_before = unit.hp
+		change.max_hp_before = unit.max_hp_at(run.level)
 		change.revived = not unit.is_alive()
 		heal_or_revive(unit, run.level)
 		result.units.append(change)
@@ -31,6 +33,8 @@ static func apply(run: RunState) -> FightResult:
 	for which in run.picked.fruits:
 		run.fruits_held[which] = run.fruits_held.get(which, 0) + 1
 	result.fruits.assign(run.picked.fruits)
+	run.gold += Balance.FIGHT_WIN_GOLD
+	result.gold = Balance.FIGHT_WIN_GOLD
 	return result
 
 

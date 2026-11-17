@@ -20,6 +20,7 @@ var index: int = 0
 @onready var select_button: Button = %SelectButton
 @onready var offense_slider: HSlider = %OffenseSlider
 @onready var split_label: Label = %SplitLabel
+@onready var stats_label: Label = %StatsLabel
 @onready var skills_row: HFlowContainer = %SkillsRow
 @onready var free_heading: Label = %FreeHeading
 @onready var free_skills_row: HFlowContainer = %FreeSkillsRow
@@ -61,11 +62,22 @@ func _fill_free_skills() -> void:
 		card.set_selected(false)
 
 
-## hp and the split text, they change together when the slider moves
+## hp, the split text and the derived stats, they change together when the slider moves
 func _update_split() -> void:
 	hp_label.text = "HP %d / %d" % [unit.hp, unit.max_hp_at(level)]
 	var offense := unit.spent_offense
 	split_label.text = "offense %d / defense %d" % [offense, unit.form.bonus_pool() - offense]
+	_update_stats()
+
+
+## the derived stats at this level, read off a throwaway combat unit built the way a fight builds it
+func _update_stats() -> void:
+	var combat_unit := unit.make_combat_unit(level)
+	var parts: Array[String] = []
+	for stat in [Enums.Stat.ACCURACY, Enums.Stat.ARMOR, Enums.Stat.SPEED, Enums.Stat.DODGE, Enums.Stat.PEN, Enums.Stat.SHIELD]:
+		parts.append("%s %.0f" % [Rewards.stat_name(stat), combat_unit.stat(stat)])
+	parts.append("crit %d%%" % roundi(combat_unit.crit_chance() * 100.0))
+	stats_label.text = "   ".join(parts)
 
 
 ## one skill card per skill in the form's pool, selected when it is equipped

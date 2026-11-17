@@ -233,6 +233,7 @@ func heal_party(percent: float) -> FightResult:
 		change.name = unit.form.display_name
 		change.hp_before = unit.hp
 		var max_hp := unit.max_hp_at(level)
+		change.max_hp_before = max_hp
 		var missing := max_hp - unit.hp
 		unit.hp += mini(CombatUnit.whole_hp_amount(missing * percent), missing)
 		change.hp_after = unit.hp

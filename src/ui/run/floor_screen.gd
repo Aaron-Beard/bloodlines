@@ -23,7 +23,7 @@ const PLACEHOLDER_FORM_ID := &"golem_hatchling"
 ## what the last fight or rest did, hidden when there's nothing to show
 @onready var last_result_label: Label = %LastResultLabel
 @onready var options_title: Label = %OptionsTitle
-@onready var options_row: HBoxContainer = %OptionsRow
+@onready var options_row: HFlowContainer = %OptionsRow
 @onready var rest_popup: AcceptDialog = %RestPopup
 
 
