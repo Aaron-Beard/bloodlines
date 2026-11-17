@@ -7,7 +7,7 @@
 [ext_resource type="Resource" path="res://content/skills/guard_up.tres" id="4_guard_up"]
 [ext_resource type="Resource" path="res://content/skills/shove.tres" id="5_shove"]
 [ext_resource type="Resource" path="res://content/skills/insulate.tres" id="6_insulate"]
-[ext_resource type="Resource" path="res://content/skills/crystallize.tres" id="7_crystallize"]
+[ext_resource type="Resource" path="res://content/skills/prism_shard.tres" id="7_prism_shard"]
 [ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="8_reckless_slam"]
 
 [resource]
@@ -23,5 +23,5 @@ int_attribute_scaling = 0
 base_offense_points = 18
 base_defense_points = 22
 signature_attack = ExtResource("2_shard_bash")
-skill_pool = Array[Resource]([ExtResource("3_mend"), ExtResource("4_guard_up"), ExtResource("5_shove"), ExtResource("8_reckless_slam"), ExtResource("6_insulate"), ExtResource("7_crystallize")])
+skill_pool = Array[Resource]([ExtResource("5_shove"), ExtResource("8_reckless_slam"), ExtResource("7_prism_shard"), ExtResource("3_mend"), ExtResource("4_guard_up"), ExtResource("6_insulate")])
 evolves_into = Array[StringName]([&"golem_boulder", &"golem_prism"])

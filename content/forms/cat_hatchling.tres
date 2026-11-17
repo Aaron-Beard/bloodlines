@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://content/skills/pounce.tres" id="5_pounce"]
 [ext_resource type="Resource" path="res://content/skills/mark_prey.tres" id="6_mark_prey"]
 [ext_resource type="Resource" path="res://content/skills/expose.tres" id="7_expose"]
-[ext_resource type="Resource" path="res://content/skills/execute.tres" id="8_execute"]
+[ext_resource type="Resource" path="res://content/skills/dispel.tres" id="8_dispel"]
 
 [resource]
 script = ExtResource("1_form")
@@ -23,5 +23,5 @@ int_attribute_scaling = 0
 base_offense_points = 19
 base_defense_points = 21
 signature_attack = ExtResource("2_scratch")
-skill_pool = Array[Resource]([ExtResource("3_flurry"), ExtResource("4_lunge"), ExtResource("5_pounce"), ExtResource("6_mark_prey"), ExtResource("7_expose"), ExtResource("8_execute")])
+skill_pool = Array[Resource]([ExtResource("3_flurry"), ExtResource("4_lunge"), ExtResource("5_pounce"), ExtResource("6_mark_prey"), ExtResource("7_expose"), ExtResource("8_dispel")])
 evolves_into = Array[StringName]([&"cat_stalker", &"cat_mystic"])

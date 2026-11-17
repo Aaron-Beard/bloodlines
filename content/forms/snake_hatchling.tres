@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://content/skills/venom_bite.tres" id="2_venom_bite"]
 [ext_resource type="Resource" path="res://content/skills/rend.tres" id="3_rend"]
 [ext_resource type="Resource" path="res://content/skills/scorch.tres" id="4_scorch"]
-[ext_resource type="Resource" path="res://content/skills/sweep.tres" id="5_sweep"]
+[ext_resource type="Resource" path="res://content/skills/mend.tres" id="5_mend"]
 [ext_resource type="Resource" path="res://content/skills/pinpoint.tres" id="6_pinpoint"]
 [ext_resource type="Resource" path="res://content/skills/dispel.tres" id="7_dispel"]
 [ext_resource type="Resource" path="res://content/skills/expose.tres" id="8_expose"]
@@ -23,5 +23,5 @@ int_attribute_scaling = 1
 base_offense_points = 22
 base_defense_points = 18
 signature_attack = ExtResource("2_venom_bite")
-skill_pool = Array[Resource]([ExtResource("3_rend"), ExtResource("4_scorch"), ExtResource("5_sweep"), ExtResource("6_pinpoint"), ExtResource("7_dispel"), ExtResource("8_expose")])
+skill_pool = Array[Resource]([ExtResource("3_rend"), ExtResource("6_pinpoint"), ExtResource("4_scorch"), ExtResource("8_expose"), ExtResource("7_dispel"), ExtResource("5_mend")])
 evolves_into = Array[StringName]([&"snake_constrictor", &"snake_viper"])
