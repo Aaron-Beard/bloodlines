@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/data/enemy_form.gd" id="1_form"]
 [ext_resource type="Texture2D" path="res://assets/creatures/ogre.png" id="image"]
-[ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="2_reckless_slam"]
+[ext_resource type="Resource" path="res://content/skills/ogre_slam.tres" id="2_ogre_slam"]
 [ext_resource type="Resource" path="res://content/skills/sweep.tres" id="3_sweep"]
 [ext_resource type="Resource" path="res://content/skills/war_cry.tres" id="4_war_cry"]
 
@@ -22,4 +22,4 @@ override_shield_capacity = true
 shield_capacity_count = 3
 override_shield_charges_at_start = true
 shield_charges_at_start_count = 2
-fixed_skills = Array[Resource]([ExtResource("2_reckless_slam"), ExtResource("3_sweep"), ExtResource("4_war_cry")])
+fixed_skills = Array[Resource]([ExtResource("2_ogre_slam"), ExtResource("3_sweep"), ExtResource("4_war_cry")])
