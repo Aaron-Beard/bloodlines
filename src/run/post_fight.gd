@@ -45,7 +45,7 @@ static func offer_augments(run: RunState) -> void:
 		run.augment_offer.assign(Rewards.roll_boss_augments(run.rng))
 		return
 	for rarity in run.picked.augment_rarities:
-		run.augment_offer.append(Rewards.roll_augment(rarity, run.rng))
+		run.augment_offer.append(Rewards.roll_augment(rarity, run.rng, run.augment_offer))
 
 
 ## a unit that's still up heals part of its missing hp

@@ -15,10 +15,15 @@ static func roll_rarity(level: int, rng: RandomNumberGenerator) -> Enums.Augment
 
 
 ## one random augment of a rarity, boss augments left out
-static func roll_augment(rarity: Enums.AugmentRarity, rng: RandomNumberGenerator) -> Augment:
+## never one already in taken, unless every augment of that rarity is
+static func roll_augment(rarity: Enums.AugmentRarity, rng: RandomNumberGenerator, taken: Array[Augment] = []) -> Augment:
 	var choices := ContentLibrary.augments_of(rarity)
 	assert(not choices.is_empty(), "there are no %s augments" % Augment.rarity_name(rarity))
-	return choices[rng.randi_range(0, choices.size() - 1)]
+	var fresh: Array[Augment] = []
+	fresh.assign(choices.filter(func(augment: Augment) -> bool: return not taken.has(augment)))
+	if fresh.is_empty():
+		fresh = choices
+	return fresh[rng.randi_range(0, fresh.size() - 1)]
 
 
 ## AUGMENT_CHOICES different boss augments, or every one of them if there aren't that many

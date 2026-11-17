@@ -30,10 +30,12 @@ static func stock(level: int, rng: RandomNumberGenerator) -> Merchant:
 		item.fruit = Rewards.roll_fruit(rng)
 		item.price = Balance.MERCHANT_FRUIT_PRICE
 		merchant.items.append(item)
+	var stocked: Array[Augment] = []
 	for i in Balance.MERCHANT_AUGMENTS:
 		var item := Item.new()
 		item.kind = Kind.AUGMENT
-		item.augment = Rewards.roll_augment(Rewards.roll_rarity(level, rng), rng)
+		item.augment = Rewards.roll_augment(Rewards.roll_rarity(level, rng), rng, stocked)
+		stocked.append(item.augment)
 		item.price = Balance.MERCHANT_AUGMENT_PRICE[item.augment.rarity]
 		merchant.items.append(item)
 	var heal := Item.new()
