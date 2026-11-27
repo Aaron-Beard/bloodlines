@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dpre65v1msego"]
 
 [ext_resource type="Script" uid="uid://enenlismsptc" path="res://src/ui/team_setup/team_setup.gd" id="1_vrvh7"]
-[ext_resource type="Texture2D" uid="uid://fbcrhp2accyo" path="res://assets/background.jpg" id="2_oxwca"]
 [ext_resource type="PackedScene" uid="uid://jbat18xlm7f3" path="res://src/ui/team_setup/creature_picker.tscn" id="3_mrmsb"]
 [ext_resource type="PackedScene" path="res://src/ui/team_setup/skill_picker.tscn" id="4_skills"]
 
@@ -15,10 +14,12 @@ grow_vertical = 2
 script = ExtResource("1_vrvh7")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1393402822]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-texture = ExtResource("2_oxwca")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 expand_mode = 2
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=1989710676]
@@ -92,7 +93,7 @@ size_flags_vertical = 10
 layout_mode = 2
 text = "     START     "
 
-[node name="StartRunButton" type="Button" parent="MainMargin/MainLayout/BottomBar"]
+[node name="StartRunButton" type="Button" parent="MainMargin/MainLayout/BottomBar" unique_id=891755872]
 layout_mode = 2
 tooltip_text = "Starts a run with the first unit on your team"
 text = "   START RUN   "

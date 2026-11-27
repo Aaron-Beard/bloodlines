@@ -14,6 +14,9 @@ extends Resource
 ## the creature's picture on the setup screen, icon.svg until real art exists
 @export var image: Texture2D
 
+## the creature's picture on the battle screen, falls back to image until real battle art exists
+@export var battle_image: Texture2D
+
 # attribute scaling
 # baby:         moderate x1, low x2
 # intermediate: moderate x2, low x1
@@ -33,6 +36,11 @@ extends Resource
 
 ## the species' own defense points, before the player spends anything
 @export var base_defense_points: int = 20
+
+
+## the picture the battle screen draws for this form, the menu image until real battle art exists
+func battle_picture() -> Texture2D:
+	return battle_image if battle_image != null else image
 
 
 ## points the player gets to spend between offense and defense, 0 for a form with no pool
