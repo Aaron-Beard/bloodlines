@@ -1,25 +1,22 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://bbngxbkwxaqno"]
 
-[ext_resource type="Script" path="res://src/data/skill.gd" id="1_skill"]
-[ext_resource type="Script" path="res://src/data/skill/skill_part.gd" id="2_part"]
-[ext_resource type="Script" path="res://src/data/skill/parts/add_stack.gd" id="3_add_stack"]
+[ext_resource type="Script" uid="uid://vhyadv4y8unc" path="res://src/data/skill.gd" id="1_skill"]
+[ext_resource type="Script" uid="uid://ddi24kstf6nlp" path="res://src/data/skill/skill_part.gd" id="2_part"]
+[ext_resource type="Script" uid="uid://dupdmqgl6w365" path="res://src/data/skill/parts/add_stack.gd" id="3_add_stack"]
 
 [sub_resource type="Resource" id="Resource_p1"]
 script = ExtResource("3_add_stack")
-window = 2
 stack_type = 3
-count = "1"
 duration = "2"
+window = 2
 
 [resource]
 script = ExtResource("1_skill")
 id = &"prism_shard"
 display_name = "Prism Shard"
-kind = 0
 base_power = 9.0
 base_hit_chance = 0.95
 cooldown_mult = 0.9
 valid_target_positions = Array[int]([0, 1])
 targeting = 1
-reaches = 0
 parts = Array[ExtResource("2_part")]([SubResource("Resource_p1")])
