@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://fyn5pyt338km" path="res://src/ui/fight.gd" id="1_fight"]
 [ext_resource type="Theme" uid="uid://cbi80n04ik403" path="res://src/ui/ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://clh87qyoyk40w" path="res://assets/background.webp" id="3_8edjb"]
+[ext_resource type="Texture2D" uid="uid://clh87qyoyk40w" path="res://assets/backgrounds/background.webp" id="3_8edjb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 12.0
@@ -99,12 +99,12 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="BottomBar" type="HBoxContainer" parent="Margin/Page" unique_id=59153443]
-custom_minimum_size = Vector2(0, 190)
+custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="InfoPanel" type="PanelContainer" parent="Margin/Page/BottomBar" unique_id=1955032610]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -142,32 +142,14 @@ layout_mode = 2
 mouse_filter = 2
 show_percentage = false
 
-[node name="AvLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=149429703]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="ShieldLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=550231466]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="EffectsLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=1520802690]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
-autowrap_mode = 3
 
 [node name="StatsLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=1370602358]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-autowrap_mode = 3
-
-[node name="OddsLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=1472234248]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 1, 0.5, 1)
 autowrap_mode = 3
 
 [node name="SkillPanel" type="PanelContainer" parent="Margin/Page/BottomBar" unique_id=64571457]
@@ -222,6 +204,20 @@ offset_bottom = 30.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "Continue"
+
+[node name="OddsPopup" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"TooltipPanel"
+
+[node name="OddsPopupLabel" type="Label" parent="OddsPopup"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
 
 [node name="DebugPanel" type="PanelContainer" parent="." unique_id=1495500657]
 unique_name_in_owner = true

@@ -29,10 +29,11 @@ const RUN_END_SCENE := "res://src/ui/run/run_end_screen.tscn"
 const REWARD_SCENE := "res://src/ui/run/reward_screen.tscn"
 const EVOLUTION_SCENE := "res://src/ui/run/evolution_screen.tscn"
 
-## the small scenes filled in once per unit, per turn order spot and per skill
+## the small scenes filled in once per unit, per turn order spot, per effect and per skill
 const UNIT_SPRITE_SCENE := preload("res://src/ui/unit_sprite.tscn")
 const TURN_CHIP_SCENE := preload("res://src/ui/turn_chip.tscn")
 const SKILL_BUTTON_SCENE := preload("res://src/ui/skill_button.tscn")
+const EFFECT_ICON_SCENE := preload("res://src/ui/effect_icon.tscn")
 
 ## settings menu item ids
 const SETTINGS_AUTO := 0
@@ -72,6 +73,11 @@ var auto_play := false
 ## the unit whose card the bottom left shows, null means the default one
 var inspected_unit: CombatUnit = null
 var debug_open := false
+## the sprite each unit is drawn as, refilled with both rows, so hovering can move the odds
+## above the right unit without rebuilding the field
+var sprite_of: Dictionary[CombatUnit, Control] = {}
+## the unit the odds panel is floating over while you aim, null when it's hidden
+var odds_target: CombatUnit = null
 
 ## your team on the left, the enemy team on the right, both facing the middle
 @onready var player_field: HBoxContainer = %PlayerField
@@ -86,6 +92,9 @@ var debug_open := false
 ## only for a run's fight, shown on the right once the fight is over
 @onready var continue_button: Button = %ContinueButton
 @onready var forfeit_confirm: ConfirmationDialog = %ForfeitConfirm
+## the floating odds panel shown over the unit you're aiming at, outside its green border
+@onready var odds_popup: PanelContainer = %OddsPopup
+@onready var odds_popup_label: Label = %OddsPopupLabel
 ## its wait time is the seconds between actions that play by themselves
 @onready var auto_timer: Timer = %AutoTimer
 
@@ -94,11 +103,8 @@ var debug_open := false
 @onready var title_label: Label = %TitleLabel
 @onready var hp_label: Label = %HpLabel
 @onready var hp_bar: ProgressBar = %HpBar
-@onready var av_label: Label = %AvLabel
 @onready var shield_label: Label = %ShieldLabel
-@onready var effects_label: Label = %EffectsLabel
 @onready var stats_label: Label = %StatsLabel
-@onready var odds_label: Label = %OddsLabel
 
 ## the bottom right skill bar
 @onready var skill_title: Label = %SkillTitle
@@ -373,6 +379,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## redraws both rows of sprites, the turn order, the bottom bar and the debug status line
 func _refresh() -> void:
+	sprite_of.clear()
 	_fill_field(player_field, fight.player_team, true)
 	_fill_field(enemy_field, fight.enemy_team, false)
 	_fill_turn_order()
@@ -393,10 +400,13 @@ func _fill_field(field: HBoxContainer, team: Array[CombatUnit], front_nearest_ce
 	if front_nearest_center:
 		ordered.reverse()
 	for unit in ordered:
-		field.add_child(_make_sprite(unit))
+		var sprite := _make_sprite(unit)
+		sprite_of[unit] = sprite
+		field.add_child(sprite)
 
 
-## one unit on the battlefield: its picture, a health bar and its name
+## one unit on the battlefield: its picture, a health bar, its effects and, while a skill is
+## being aimed, the odds of that skill landing on it
 ## a target you can click and the unit whose turn it is get a border, and downed units fade out
 func _make_sprite(unit: CombatUnit) -> Control:
 	var sprite: PanelContainer = UNIT_SPRITE_SCENE.instantiate()
@@ -419,6 +429,19 @@ func _make_sprite(unit: CombatUnit) -> Control:
 	var bar: ProgressBar = sprite.get_node("%HpBar")
 	bar.max_value = unit.max_hp()
 	bar.value = unit.hp
+
+	# the effects ride above the picture, one tiny icon each, wrapping onto new rows
+	# the row is as wide as the picture, so it can never push the teams apart
+	var effects: HFlowContainer = sprite.get_node("%Effects")
+	if unit.is_alive():
+		for entry in unit.effects.entries():
+			var icon: EffectIcon = EFFECT_ICON_SCENE.instantiate()
+			icon.setup(entry.text, entry.id)
+			# an icon under the mouse counts as hovering this unit, so the card stays put
+			icon.mouse_entered.connect(_on_sprite_hover.bind(unit, true))
+			icon.mouse_exited.connect(_on_sprite_hover.bind(unit, false))
+			effects.add_child(icon)
+	effects.visible = effects.get_child_count() > 0
 
 	# hovering shows this unit's card, clicking picks it while a CHOSEN skill is out
 	sprite.tooltip_text = unit.form.display_name if unit.is_alive() else "%s, down" % unit.form.display_name
@@ -477,7 +500,8 @@ func _inspected_or_default() -> CombatUnit:
 	return _default_inspect()
 
 
-## the bottom left card: portrait, name, hp, AV, shield, effects, stats and the odds while picking
+## the bottom left card: portrait, name, hp, shield and stats
+## the unit's effects sit above its sprite instead, and so do the odds while you aim
 func _show_unit_info(unit: CombatUnit) -> void:
 	if unit == null:
 		portrait.texture = null
@@ -485,41 +509,69 @@ func _show_unit_info(unit: CombatUnit) -> void:
 		hp_label.text = ""
 		hp_bar.max_value = 1
 		hp_bar.value = 0
-		av_label.text = ""
 		shield_label.text = ""
-		effects_label.text = ""
-		effects_label.hide()
 		stats_label.text = ""
-		odds_label.hide()
+		_update_sprite_odds(null)
 		return
 	portrait.texture = unit.form.image
 	portrait.modulate = Color.WHITE if unit.is_alive() else DEAD_TINT
 	var side_word := "your team" if unit.side == Enums.Side.PLAYER else "enemy team"
 	title_label.text = "%s - %s" % [unit.form.display_name, side_word]
+	if not unit.is_alive():
+		title_label.text += " (down)"
 	hp_label.text = "HP %d / %d" % [unit.hp, unit.max_hp()]
 	hp_bar.max_value = unit.max_hp()
 	hp_bar.value = unit.hp
-	if unit.is_alive():
-		av_label.text = "next turn in %d AV" % roundi(unit.av)
-		shield_label.text = _shield_text(unit)
-	else:
-		av_label.text = "down"
-		shield_label.text = ""
-	# every buff, debuff, dot, hot and counter on the unit, wraps if there's a lot
-	var effect_text := ", ".join(unit.effects.describe())
-	effects_label.text = effect_text if unit.is_alive() else ""
-	effects_label.visible = effects_label.text != ""
+	shield_label.text = _shield_text(unit) if unit.is_alive() else ""
 	# stats stay decimals in combat, they only get rounded here for showing
 	stats_label.text = "ARM %.0f   PEN %.0f   ACC %.0f   DOD %.0f   SPD %.0f" % [
 		unit.stat(Enums.Stat.ARMOR), unit.stat(Enums.Stat.PEN),
 		unit.stat(Enums.Stat.ACCURACY), unit.stat(Enums.Stat.DODGE),
 		unit.stat(Enums.Stat.SPEED)]
-	# while you pick a target, the card shows your odds against the unit under the mouse
-	if picking_target_for != null and _is_pickable(unit) and picking_target_for.rolls_hit_chance():
-		odds_label.text = _odds_text(fight.current_actor, unit, picking_target_for)
-		odds_label.show()
-	else:
-		odds_label.hide()
+	# the odds only float over the unit actually under the mouse, never the default one
+	_update_sprite_odds(unit if unit == inspected_unit else null)
+
+
+## while you aim a skill that rolls to hit, a small panel floats just above the unit under
+## the mouse with the odds of that skill landing, so it never widens the green target border
+func _update_sprite_odds(shown: CombatUnit) -> void:
+	if shown == null or not _is_pickable(shown) or not picking_target_for.rolls_hit_chance():
+		odds_target = null
+		odds_popup.hide()
+		return
+	var sprite: Control = sprite_of.get(shown)
+	if sprite == null or not is_instance_valid(sprite):
+		odds_target = null
+		odds_popup.hide()
+		return
+	odds_target = shown
+	odds_popup_label.text = _odds_text(fight.current_actor, shown, picking_target_for)
+	odds_popup.show()
+	_place_odds_popup()
+
+
+## puts the odds panel centered above the unit it's about to hit and inside the screen
+## runs every frame while it's up, so it still lands right after a row is rebuilt
+func _place_odds_popup() -> void:
+	if odds_target == null:
+		return
+	var sprite: Control = sprite_of.get(odds_target)
+	if sprite == null or not is_instance_valid(sprite):
+		return
+	odds_popup.reset_size()
+	var rect := sprite.get_global_rect()
+	var anchor := get_global_transform().affine_inverse() * rect.position
+	var pos := Vector2(
+		anchor.x + (rect.size.x - odds_popup.size.x) * 0.5,
+		anchor.y - odds_popup.size.y - 4.0)
+	pos.x = clampf(pos.x, 4.0, size.x - odds_popup.size.x - 4.0)
+	pos.y = maxf(pos.y, 4.0)
+	odds_popup.position = pos
+
+
+func _process(_delta: float) -> void:
+	if odds_popup.visible:
+		_place_odds_popup()
 
 
 ## the bottom right skill bar, always for your unit whose turn it is
