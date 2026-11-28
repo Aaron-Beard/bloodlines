@@ -409,17 +409,19 @@ func _fill_field(field: HBoxContainer, team: Array[CombatUnit], front_nearest_ce
 ## being aimed, the odds of that skill landing on it
 ## a target you can click and the unit whose turn it is get a border, and downed units fade out
 func _make_sprite(unit: CombatUnit) -> Control:
-	var sprite: PanelContainer = UNIT_SPRITE_SCENE.instantiate()
+	var sprite: Control = UNIT_SPRITE_SCENE.instantiate()
 
+	# only the picture and health bar live inside the card, so the border never wraps the effects
+	var card: PanelContainer = sprite.get_node("%Card")
 	# every sprite shares the scene's style, so each one colors its own copy
-	var style: StyleBoxFlat = sprite.get_theme_stylebox("panel").duplicate()
+	var style: StyleBoxFlat = card.get_theme_stylebox("panel").duplicate()
 	if _is_pickable(unit):
 		style.set_border_width_all(3)
 		style.border_color = TARGET_BORDER_COLOR
 	elif unit == fight.current_actor:
 		style.set_border_width_all(3)
 		style.border_color = CURRENT_BORDER_COLOR
-	sprite.add_theme_stylebox_override("panel", style)
+	card.add_theme_stylebox_override("panel", style)
 
 	var texture: TextureRect = sprite.get_node("%Texture")
 	texture.texture = unit.form.battle_picture()
@@ -433,6 +435,7 @@ func _make_sprite(unit: CombatUnit) -> Control:
 	# the effects ride above the picture, one tiny icon each, wrapping onto new rows
 	# the row is as wide as the picture, so it can never push the teams apart
 	var effects: HFlowContainer = sprite.get_node("%Effects")
+	var effects_row: Control = sprite.get_node("%EffectsRow")
 	if unit.is_alive():
 		for entry in unit.effects.entries():
 			var icon: EffectIcon = EFFECT_ICON_SCENE.instantiate()
@@ -441,7 +444,7 @@ func _make_sprite(unit: CombatUnit) -> Control:
 			icon.mouse_entered.connect(_on_sprite_hover.bind(unit, true))
 			icon.mouse_exited.connect(_on_sprite_hover.bind(unit, false))
 			effects.add_child(icon)
-	effects.visible = effects.get_child_count() > 0
+	effects_row.visible = effects.get_child_count() > 0
 
 	# hovering shows this unit's card, clicking picks it while a CHOSEN skill is out
 	sprite.tooltip_text = unit.form.display_name if unit.is_alive() else "%s, down" % unit.form.display_name
