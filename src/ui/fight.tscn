@@ -1,9 +1,26 @@
 [gd_scene format=3 uid="uid://dmvyplf3ub6sh"]
 
 [ext_resource type="Script" uid="uid://fyn5pyt338km" path="res://src/ui/fight.gd" id="1_fight"]
-[ext_resource type="Theme" path="res://src/ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="Theme" uid="uid://cbi80n04ik403" path="res://src/ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://clh87qyoyk40w" path="res://assets/backgrounds/background.webp" id="3_8edjb"]
 
-[node name="Fight" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.07, 0.1, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.35, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Fight" type="Control" unique_id=1384893901]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +30,19 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_fight")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=307891804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_8edjb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=585892257]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,96 +50,223 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 14
 
-[node name="Page" type="HBoxContainer" parent="Margin"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="PlayerScroll" type="ScrollContainer" parent="Margin/Page"]
-layout_mode = 2
-horizontal_scroll_mode = 0
-
-[node name="PlayerColumn" type="VBoxContainer" parent="Margin/Page/PlayerScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Middle" type="VBoxContainer" parent="Margin/Page"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 12
-
-[node name="Controls" type="HBoxContainer" parent="Margin/Page/Middle"]
+[node name="Page" type="VBoxContainer" parent="Margin" unique_id=1692965662]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="AutoButton" type="Button" parent="Margin/Page/Middle/Controls"]
+[node name="TopBar" type="HBoxContainer" parent="Margin/Page" unique_id=387192445]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TurnOrderRow" type="HFlowContainer" parent="Margin/Page/TopBar" unique_id=910436046]
 unique_name_in_owner = true
 layout_mode = 2
-toggle_mode = true
-text = "Auto play"
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
 
-[node name="NewFightButton" type="Button" parent="Margin/Page/Middle/Controls"]
+[node name="SettingsButton" type="MenuButton" parent="Margin/Page/TopBar" unique_id=24030223]
 unique_name_in_owner = true
 layout_mode = 2
-text = "New fight"
+text = "Settings"
+flat = false
 
-[node name="SetupButton" type="Button" parent="Margin/Page/Middle/Controls"]
+[node name="Battlefield" type="HBoxContainer" parent="Margin/Page" unique_id=48295768]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="PlayerField" type="HBoxContainer" parent="Margin/Page/Battlefield" unique_id=131387493]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Team setup"
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 2
 
-[node name="ContinueButton" type="Button" parent="Margin/Page/Middle/Controls"]
+[node name="EnemyField" type="HBoxContainer" parent="Margin/Page/Battlefield" unique_id=67772349]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BattleGap" type="Control" parent="Margin/Page" unique_id=1612564710]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="Margin/Page" unique_id=59153443]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InfoPanel" type="PanelContainer" parent="Margin/Page/BottomBar" unique_id=1955032610]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="InfoRow" type="HBoxContainer" parent="Margin/Page/BottomBar/InfoPanel" unique_id=1443520590]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Portrait" type="TextureRect" parent="Margin/Page/BottomBar/InfoPanel/InfoRow" unique_id=1827766269]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoLines" type="VBoxContainer" parent="Margin/Page/BottomBar/InfoPanel/InfoRow" unique_id=1775621101]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=1378698291]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "no unit"
+
+[node name="HpLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=878665966]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HpBar" type="ProgressBar" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=783966504]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="ShieldLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=550231466]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="Margin/Page/BottomBar/InfoPanel/InfoRow/InfoLines" unique_id=1370602358]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="SkillPanel" type="PanelContainer" parent="Margin/Page/BottomBar" unique_id=64571457]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="SkillLines" type="VBoxContainer" parent="Margin/Page/BottomBar/SkillPanel" unique_id=43157826]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkillTitle" type="Label" parent="Margin/Page/BottomBar/SkillPanel/SkillLines" unique_id=1837990580]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "skills"
+
+[node name="SkillHint" type="Label" parent="Margin/Page/BottomBar/SkillPanel/SkillLines" unique_id=132230785]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.75, 1)
+autowrap_mode = 3
+
+[node name="SkillButtons" type="HFlowContainer" parent="Margin/Page/BottomBar/SkillPanel/SkillLines" unique_id=308940571]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="CancelButton" type="Button" parent="Margin/Page/BottomBar/SkillPanel/SkillLines" unique_id=1551953038]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Cancel"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=2020983867]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -30.0
+offset_right = -20.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 2
 text = "Continue"
 
-[node name="ForfeitButton" type="Button" parent="Margin/Page/Middle/Controls"]
+[node name="OddsPopup" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
-text = "Forfeit"
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"TooltipPanel"
 
-[node name="StatusLabel" type="Label" parent="Margin/Page/Middle"]
+[node name="OddsPopupLabel" type="Label" parent="OddsPopup"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="DebugPanel" type="PanelContainer" parent="." unique_id=1495500657]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = 56.0
+offset_right = -16.0
+offset_bottom = -216.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="DebugLines" type="VBoxContainer" parent="DebugPanel" unique_id=1205885226]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DebugTitle" type="Label" parent="DebugPanel/DebugLines" unique_id=902521950]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Debug   (` to close)"
+
+[node name="StatusLabel" type="Label" parent="DebugPanel/DebugLines" unique_id=1499435828]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TurnOrderRow" type="HFlowContainer" parent="Margin/Page/Middle"]
-unique_name_in_owner = true
+[node name="DebugSeparator" type="HSeparator" parent="DebugPanel/DebugLines" unique_id=945298160]
 layout_mode = 2
 
-[node name="FightLog" type="RichTextLabel" parent="Margin/Page/Middle"]
+[node name="FightLog" type="RichTextLabel" parent="DebugPanel/DebugLines" unique_id=1753988394]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
 scroll_following = true
 
-[node name="EnemyScroll" type="ScrollContainer" parent="Margin/Page"]
-layout_mode = 2
-horizontal_scroll_mode = 0
-
-[node name="EnemyColumn" type="VBoxContainer" parent="Margin/Page/EnemyScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="AutoTimer" type="Timer" parent="."]
+[node name="AutoTimer" type="Timer" parent="." unique_id=2116784078]
 unique_name_in_owner = true
 wait_time = 0.7
 
-[node name="ForfeitConfirm" type="ConfirmationDialog" parent="."]
+[node name="ForfeitConfirm" type="ConfirmationDialog" parent="." unique_id=1993697569]
 unique_name_in_owner = true
 title = "Forfeit"
 ok_button_text = "Forfeit"
 dialog_text = "Forfeit this fight? It ends the run."
 
-[connection signal="toggled" from="Margin/Page/Middle/Controls/AutoButton" to="." method="_on_auto_toggled"]
-[connection signal="pressed" from="Margin/Page/Middle/Controls/NewFightButton" to="." method="_new_fight"]
-[connection signal="pressed" from="Margin/Page/Middle/Controls/SetupButton" to="." method="_on_setup_pressed"]
 [connection signal="timeout" from="AutoTimer" to="." method="_play_next_turn"]
-[connection signal="pressed" from="Margin/Page/Middle/Controls/ContinueButton" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="Margin/Page/Middle/Controls/ForfeitButton" to="." method="_on_forfeit_pressed"]
 [connection signal="confirmed" from="ForfeitConfirm" to="." method="_on_forfeit_confirmed"]

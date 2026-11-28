@@ -192,6 +192,16 @@ static func type_bit(type: Enums.StackType) -> int:
 	return 1 << type
 
 
+## one active stack type or counter ready to show on screen, with its icon key and tooltip line
+class Entry:
+	var id: StringName
+	var text: String
+
+	func _init(effect_id: StringName, effect_text: String) -> void:
+		id = effect_id
+		text = effect_text
+
+
 ## a short name for a stack type, like "armor up" or "bleed", for the screen and the fight log
 ## if the ui is changed, this may become obsolete
 static func label_of(type: Enums.StackType) -> String:
@@ -200,10 +210,13 @@ static func label_of(type: Enums.StackType) -> String:
 	return Enums.StackType.keys()[type].to_lower().replace("_", " ")
 
 
-## short text for the screen, one entry per stack type, like "armor up x2 (3)"
-## the number in brackets is the most turns any stack of that type has left
-## later when ui is adjusted, this may become obsolete
-func describe() -> Array[String]:
+## stable key for a stack type, like &"armor_up" or &"bleed", used to look up its icon
+static func key_of(type: Enums.StackType) -> StringName:
+	return StringName(Enums.StackType.keys()[type].to_lower())
+
+
+## every active stack type and counter with its icon key and tooltip line
+func entries() -> Array[Entry]:
 	var types: Array[Enums.StackType] = []
 	var counts: Dictionary[Enums.StackType, int] = {}
 	var longest: Dictionary[Enums.StackType, int] = {}
@@ -214,12 +227,22 @@ func describe() -> Array[String]:
 			longest[stack.type] = 0
 		counts[stack.type] += 1
 		longest[stack.type] = maxi(longest[stack.type], stack.turns_left)
-	var lines: Array[String] = []
+	var list: Array[Entry] = []
 	for type in types:
-		lines.append("%s x%d (%d)" % [label_of(type), counts[type], longest[type]])
+		list.append(Entry.new(key_of(type), "%s x%d (%d)" % [label_of(type), counts[type], longest[type]]))
 	for id in counters:
 		if counters[id] > 0:
-			lines.append("%s %d" % [id, counters[id]])
+			list.append(Entry.new(id, "%s %d" % [id, counters[id]]))
+	return list
+
+
+## short text for the screen, one entry per stack type, like "armor up x2 (3)"
+## the number in brackets is the most turns any stack of that type has left
+## later when ui is adjusted, this may become obsolete
+func describe() -> Array[String]:
+	var lines: Array[String] = []
+	for entry in entries():
+		lines.append(entry.text)
 	return lines
 
 

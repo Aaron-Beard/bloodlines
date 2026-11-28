@@ -1,27 +1,25 @@
-[gd_resource type="Resource" script_class="PlayerForm" format=3]
+[gd_resource type="Resource" script_class="PlayerForm" format=3 uid="uid://bs2k7kfk07cte"]
 
-[ext_resource type="Script" path="res://src/data/player_form.gd" id="1_form"]
-[ext_resource type="Texture2D" uid="uid://dynaebyreutcy" path="res://assets/creatures/golem_hatchling.png" id="image"]
+[ext_resource type="Script" uid="uid://csd7b8sfkysx0" path="res://src/data/player_form.gd" id="1_form"]
 [ext_resource type="Resource" path="res://content/skills/shard_bash.tres" id="2_shard_bash"]
 [ext_resource type="Resource" path="res://content/skills/mend.tres" id="3_mend"]
-[ext_resource type="Resource" path="res://content/skills/guard_up.tres" id="4_guard_up"]
+[ext_resource type="Script" uid="uid://vhyadv4y8unc" path="res://src/data/skill.gd" id="3_vwfb1"]
+[ext_resource type="Resource" uid="uid://hxavvvdarhr0" path="res://content/skills/guard_up.tres" id="4_guard_up"]
 [ext_resource type="Resource" path="res://content/skills/shove.tres" id="5_shove"]
-[ext_resource type="Resource" path="res://content/skills/insulate.tres" id="6_insulate"]
-[ext_resource type="Resource" path="res://content/skills/prism_shard.tres" id="7_prism_shard"]
-[ext_resource type="Resource" path="res://content/skills/reckless_slam.tres" id="8_reckless_slam"]
+[ext_resource type="Resource" uid="uid://b2doobmhjr3em" path="res://content/skills/insulate.tres" id="6_insulate"]
+[ext_resource type="Resource" uid="uid://bbngxbkwxaqno" path="res://content/skills/prism_shard.tres" id="7_prism_shard"]
+[ext_resource type="Resource" uid="uid://da8006abakgpt" path="res://content/skills/reckless_slam.tres" id="8_reckless_slam"]
+[ext_resource type="Texture2D" uid="uid://dynaebyreutcy" path="res://assets/creatures/golem_hatchling.png" id="image"]
 
 [resource]
 script = ExtResource("1_form")
+family = &"golem"
+signature_attack = ExtResource("2_shard_bash")
+skill_pool = Array[ExtResource("3_vwfb1")]([ExtResource("5_shove"), ExtResource("8_reckless_slam"), ExtResource("7_prism_shard"), ExtResource("3_mend"), ExtResource("4_guard_up"), ExtResource("6_insulate")])
+evolves_into = Array[StringName]([&"golem_boulder", &"golem_prism"])
 id = &"golem_hatchling"
 display_name = "Geode"
 image = ExtResource("image")
-family = &"golem"
-tier = 0
 pat_attribute_scaling = 1
-fer_attribute_scaling = 0
-int_attribute_scaling = 0
 base_offense_points = 18
 base_defense_points = 22
-signature_attack = ExtResource("2_shard_bash")
-skill_pool = Array[Resource]([ExtResource("5_shove"), ExtResource("8_reckless_slam"), ExtResource("7_prism_shard"), ExtResource("3_mend"), ExtResource("4_guard_up"), ExtResource("6_insulate")])
-evolves_into = Array[StringName]([&"golem_boulder", &"golem_prism"])
